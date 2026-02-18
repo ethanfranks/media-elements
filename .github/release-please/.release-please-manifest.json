@@ -1,5 +1,5 @@
 {
-  "examples/nextjs": "1.2.0",
+  "examples/nextjs": "2.0.0",
   "scripts/build-react-wrapper": "0.2.4",
   "packages/castable-video": "1.1.11",
   "packages/cloudflare-video-element": "1.3.5",
