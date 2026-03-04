@@ -40,6 +40,15 @@ const HlsVideoMixin = (superclass) => {
       }
 
       if (attrName === 'src' && oldValue != newValue) {
+        if (this.isConnected) {
+          this.load();
+        }
+      }
+    }
+
+    connectedCallback() {
+      super.connectedCallback?.();
+      if (this.src && !this.api) {
         this.load();
       }
     }
@@ -76,6 +85,7 @@ const HlsVideoMixin = (superclass) => {
       if (Hls.isSupported()) {
         // Wait 1 tick to allow other attributes to be set.
         await Promise.resolve();
+        if (!this.isConnected) return;
 
         this.api = new Hls({
           // Mimic the media element with an Infinity duration for live streams.
@@ -267,6 +277,7 @@ const HlsVideoMixin = (superclass) => {
 
       // Wait 1 tick so this.nativeEl is sure to be defined.
       await Promise.resolve();
+      if (!this.isConnected) return;
 
       // Use native HLS. e.g. iOS Safari.
       if (this.nativeEl.canPlayType('application/vnd.apple.mpegurl')) {
